@@ -45,7 +45,7 @@ We establish four self-contained, non-asymptotic harmonic-analytic, hypercontrac
 First, from the Walsh--Fourier degree spectrum $W_k(f) := \sum_{|S|=k}\hat{f}(S)^2$, we derive the bilaplacian Cauchy--Schwarz floor $\E[(Lf)^2]\Var(f) \ge \Inf[f]^2$, Bhatia--Davis variance-sharpened degree-spread sandwiches for non-homogeneous functions, and the strict monotone Boolean total-influence ceiling $\Inf[f] \le \sqrt{n\,W_1(f)} < \sqrt{n}$ for every $n \ge 2$ (attaining $\sqrt{n}$ only for $n = 1$, $f(x) = x_1$).
 Second, proving semigroup-time log-convexity of $t \mapsto \Stab_{e^{-t}}[f]$ and applying spectral Jensen convexity, we establish an exact two-sided noise-stability sandwich and a strictly tightened four-level noise-sensitivity chain $\delta\Var(f) \le \delta W_1(f) + 2\delta(1-\delta)(\Var(f)-W_1(f)) \le \NS_\delta[f] \le \frac{\Var(f)}{2}(1 - (1-2\delta)^{\Inf[f]/\Var(f)}) \le \delta\Inf[f]$ for all nonconstant Boolean $f$ and $\delta \in [0, 1/2]$.
 Third, we give a six-line inductive proof of Bonami's $(2,4)$ hypercontractivity $\|T_\rho f\|_4 \le \|f\|_2$ ($|\rho| \le 1/\sqrt{3}$), paired with the sharp hypercube Schwartz--Zippel support floor $\Prob(f \neq 0) \ge 2^{-d}$ (attained by $d$-conjunctions) and Paley--Zygmund--Bonami tail anticoncentration $\Prob(|f| > t\|f\|_2) \ge (1-t^2)^2 9^{-d}$.
-Fourth, for $3$-candidate impartial-culture voting rules $f : \{-1, +1\}^n \to \{-1, +1\}$, we prove the sharp two-sided Arrow--Kalai cycle sandwich $\frac{2}{9}(1 - W_1(f)) + \frac{7}{9}\E[f]^2 \le \Prob(\mathrm{Cycle}(f)) \le \frac{1}{3}(1 - W_1(f)) + \frac{2}{3}\E[f]^2$ (exact on $\mathrm{Maj}_3$ and $\mathrm{XOR}_2$) and combine our $(2,4)$ theorem with the exact degree-$1$ fourth-moment identity to yield unconditional explicit-constant Friedgut--Kalai--Naor and quantitative Arrow stability: $\varepsilon_{\mathrm{dict}}(f) \le \min(\frac{1}{2}, 163(1 - W_1(f))) \le \min(\frac{1}{2}, 732\,\Prob(\mathrm{Cycle}(f)))$.
+Fourth, for $3$-candidate impartial-culture voting rules $f : \{-1, +1\}^n \to \{-1, +1\}$, we prove the sharp two-sided Arrow--Kalai cycle sandwich $\frac{2}{9}(1 - W_1(f)) + \frac{7}{9}\E[f]^2 \le \Prob(\mathrm{Cycle}(f)) \le \frac{1}{3}(1 - W_1(f)) + \frac{2}{3}\E[f]^2$ (exact on $\mathrm{Maj}_3$ and $\mathrm{XOR}_2$) and combine our $(2,4)$ theorem with the exact degree-$1$ fourth-moment identity to yield unconditional explicit-constant Friedgut--Kalai--Naor and quantitative Arrow stability: $\varepsilon_{\mathrm{dict}}(f) \le \min(\frac{1}{2}, \frac{325}{2}(1 - W_1(f))) \le \min(\frac{1}{2}, \frac{2925}{4}\,\Prob(\mathrm{Cycle}(f)))$.
 All four theorems are verified across $200$ deterministic test cases (including exact $6^n$ impartial-culture enumeration) to $10^{-14}$ precision.
 \end{abstract}
 
@@ -55,7 +55,7 @@ Equip the discrete hypercube $\{-1, +1\}^n$ ($n \ge 1$) with the uniform probabi
 \begin{equation}\label{eq:walsh}
 f(x) = \sum_{S \subseteq [n]} \hat{f}(S)\,\chi_S(x), \qquad \chi_S(x) := \prod_{i \in S} x_i, \qquad \hat{f}(S) := \E\bigl[f(x)\chi_S(x)\bigr],
 \end{equation}
-with level-$k$ spectral weight $W_k(f) := \sum_{|S|=k}\hat{f}(S)^2$ ($0 \le k \le n$), Parseval identity $\E[f^2] = \sum_{k=0}^n W_k(f)$, mean $\E[f] = \hat{f}(\emptyset)$, variance $\Var(f) = \sum_{k=1}^n W_k(f)$, and Fourier degree $\deg(f) := \max\{|S| : \hat{f}(S) \neq 0\}$ (for $f \not\equiv 0$). Let $x^{\oplus i}$ denote $x$ with its $i$-th bit negated. The $i$-th coordinate influence, total influence, and hypercube Laplacian are defined by
+with level-$k$ spectral weight $W_k(f) := \sum_{|S|=k}\hat{f}(S)^2$ ($0 \le k \le n$), Parseval identity $\E[f^2] = \sum_{k=0}^n W_k(f)$, mean $\E[f] = \hat{f}(\emptyset)$, variance $\Var(f) = \sum_{k=1}^n W_k(f)$, and Fourier degree $\deg(f) := \max\{|S| : \hat{f}(S) \neq 0\}$ for $f \not\equiv 0$ (with the convention $\deg(0) := 0$). Let $x^{\oplus i}$ denote $x$ with its $i$-th bit negated. The $i$-th coordinate influence, total influence, and hypercube Laplacian are defined by
 \begin{equation}\label{eq:inf-def}
 \Inf_i[f] := \E\!\left[\left(\frac{f(x) - f(x^{\oplus i})}{2}\right)^2\right], \qquad \Inf[f] := \sum_{i=1}^n \Inf_i[f], \qquad L f := \sum_{S \subseteq [n]} |S|\,\hat{f}(S)\chi_S.
 \end{equation}
@@ -186,7 +186,7 @@ Left equality holds iff $f$ is supported on Fourier degrees $\{0, 1, 3\}$ (attai
 \end{equation}
 and every Boolean function $f : \{-1, +1\}^n \to \{-1, +1\}$ satisfies the unconditional explicit-constant stability bounds
 \begin{equation}\label{eq:fkn-arrow}
-\varepsilon_{\mathrm{dict}}(f) \le \min\!\left(\frac{1}{2},\; 163\,\eta(f)\right) \le \min\!\left(\frac{1}{2},\; 732\,\Prob\bigl(\mathrm{Cycle}(f)\bigr)\right).
+\varepsilon_{\mathrm{dict}}(f) \le \min\!\left(\frac{1}{2},\; \frac{325}{2}\,\eta(f)\right) \le \min\!\left(\frac{1}{2},\; \frac{2925}{4}\,\Prob\bigl(\mathrm{Cycle}(f)\bigr)\right).
 \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -218,7 +218,7 @@ hence $\E[(g^2 - 1)^2] = \|p\|_2^2 \le 324\,\eta(f)$. Comparing with~\eqref{eq:d
 \[
 2 W_1(f)\bigl(W_1(f) - \max_i a_i^2\bigr) \le 324\,\eta(f).
 \]
-Whenever $\eta(f) \le 1/2$, we have $W_1(f) = 1 - \eta(f) \ge 1/2$, so $W_1(f) - \max_i a_i^2 \le 324\,\eta(f)$ and $1 - \max_i a_i^2 = \eta(f) + (W_1(f) - \max_i a_i^2) \le 325\,\eta(f)$. Because $|a_i| \le 1$ implies $1 - |a_i| \le 1 - a_i^2$, we obtain $\varepsilon_{\mathrm{dict}}(f) \le \frac{325}{2}\eta(f) < 163\,\eta(f)$. When $\eta(f) > 1/2$, $\varepsilon_{\mathrm{dict}}(f) \le 1/2 < 163\,\eta(f)$ holds trivially. Finally,~\eqref{eq:arrow-sandwich} gives $\eta(f) \le \frac{9}{2}\Prob(\mathrm{Cycle}(f))$, so $162.5\,\eta(f) \le 731.25\,\Prob(\mathrm{Cycle}(f)) < 732\,\Prob(\mathrm{Cycle}(f))$, proving~\eqref{eq:fkn-arrow} unconditionally.
+Whenever $\eta(f) \le 1/2$, we have $W_1(f) = 1 - \eta(f) \ge 1/2$, so $W_1(f) - \max_i a_i^2 \le 324\,\eta(f)$ and $1 - \max_i a_i^2 = \eta(f) + (W_1(f) - \max_i a_i^2) \le 325\,\eta(f)$. Because $|a_i| \le 1$ implies $1 - |a_i| \le 1 - a_i^2$, we obtain $\varepsilon_{\mathrm{dict}}(f) \le \frac{325}{2}\,\eta(f)$. When $\eta(f) > 1/2$, $\varepsilon_{\mathrm{dict}}(f) \le \frac{1}{2} < \frac{325}{2}\,\eta(f)$ holds trivially. Finally,~\eqref{eq:arrow-sandwich} gives $\eta(f) \le \frac{9}{2}\Prob(\mathrm{Cycle}(f))$, so $\frac{325}{2}\,\eta(f) \le \frac{2925}{4}\,\Prob(\mathrm{Cycle}(f))$, proving~\eqref{eq:fkn-arrow} unconditionally.
 \end{proof}
 
 \section{Computational Verification and Numerical Illustrations}
@@ -262,7 +262,7 @@ Thm.~\ref{thm:arrow} (Arrow \& FKN) & $50$ & $5.55{\times}10^{-17}$ ($6^n$ enum.
 Three structural boundaries merit explicit note:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{Uniform hypercube product measure.} All four theorems rely on uniform i.i.d.\ coordinates on $\{-1, +1\}^n$ (impartial culture in Theorem~\ref{thm:arrow}); extending Bonami $(2,4)$ hypercontractivity to $p$-biased product measures $\mu_p^n$ replaces the threshold $1/\sqrt{3}$ by a $p$-dependent factor shrinking as $p(1 - p) \to 0$~\cite{ODonnell2014}.
-\item \emph{Non-optimal explicit constants in FKN--Arrow.} Theorem~\ref{thm:arrow}(b) prioritizes a six-line, completely self-contained proof directly from Bonami $(2,4)$ hypercontractivity, yielding explicit constants $(163, 732)$ that are larger than the asymptotically sharper constants achievable via specialized Gaussian invariance or sharp $L_4$-moment analyses~\cite{FKN2002,ODonnell2014}.
+\item \emph{Non-optimal explicit constants in FKN--Arrow.} Theorem~\ref{thm:arrow}(b) prioritizes a six-line, completely self-contained proof directly from Bonami $(2,4)$ hypercontractivity, yielding explicit constants $(325/2,\, 2925/4)$ that are larger than the asymptotically sharper constants achievable via specialized Gaussian invariance or sharp $L_4$-moment analyses~\cite{FKN2002,ODonnell2014}.
 \item \emph{Identical pairwise rule across candidates.} Theorem~\ref{thm:arrow} analyzes symmetric (neutral) $3$-candidate social welfare functions applying the same Boolean rule $f$ to $(A,B)$, $(B,C)$, and $(C,A)$; asymmetric triples $(f, g, h)$ require replacing $\Stab_{-1/3}[f]$ by the three cross-stabilities $\langle f, T_{-1/3} g \rangle + \langle g, T_{-1/3} h \rangle + \langle h, T_{-1/3} f \rangle$~\cite{Kalai2002}.
 \end{enumerate}
 

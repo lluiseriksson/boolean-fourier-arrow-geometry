@@ -147,7 +147,7 @@ def main() -> None:
     # Panel (a): Balanced voting rules (W0 = 0): P(Cycle) vs 1 - W1(f) bracketed by [2/9, 1/3]
     eta_grid = np.linspace(0.0, 1.0, 100)
     ax1.plot(eta_grid, eta_grid / 3.0, color="#d62728", lw=2.0, ls="--", label=r"Upper ceiling $\frac{1}{3}(1 - W_1)$ (deg $\leq 2$)")
-    ax1.plot(eta_grid, (2.0 / 9.0) * eta_grid, color="#1f77b4", lw=2.0, ls="-.", label=r"Lower floor $\frac{2}{9}(1 - W_1)$ (deg $\leq 3$)")
+    ax1.plot(eta_grid, (2.0 / 9.0) * eta_grid, color="#1f77b4", lw=2.0, ls="-.", label=r"Lower floor $\frac{2}{9}(1 - W_1)$ (deg $\in \{0,1,3\}$)")
     ax1.fill_between(eta_grid, (2.0 / 9.0) * eta_grid, eta_grid / 3.0, color="#ddeeff", alpha=0.55)
 
     # Plot balanced random + structured rules
