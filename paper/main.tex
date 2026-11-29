@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Inf}{\mathbf{I}}
+\newcommand{\Stab}{\mathbf{Stab}}
+\newcommand{\NS}{\mathbf{NS}}
+
+\title{\textbf{Exact Hypercube Spectral-Influence Towers, Four-Level Noise-Sensitivity Sandwiches, Bonami--Schwartz--Zippel Anticoncentration, and Self-Contained Quantitative Arrow--FKN Stability}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four self-contained, non-asymptotic harmonic-analytic, hypercontractive, and social-choice theorems for functions $f : \{-1, +1\}^n \to \R$ ($n \ge 1$) on the uniform discrete hypercube.
+First, from the Walsh--Fourier degree spectrum $W_k(f) := \sum_{|S|=k}\hat{f}(S)^2$, we derive the bilaplacian Cauchy--Schwarz floor $\E[(Lf)^2]\Var(f) \ge \Inf[f]^2$, Bhatia--Davis variance-sharpened degree-spread sandwiches for non-homogeneous functions, and the strict monotone Boolean total-influence ceiling $\Inf[f] \le \sqrt{n\,W_1(f)} < \sqrt{n}$ for every $n \ge 2$ (attaining $\sqrt{n}$ only for $n = 1$, $f(x) = x_1$).
+Second, proving semigroup-time log-convexity of $t \mapsto \Stab_{e^{-t}}[f]$ and applying spectral Jensen convexity, we establish an exact two-sided noise-stability sandwich and a strictly tightened four-level noise-sensitivity chain $\delta\Var(f) \le \delta W_1(f) + 2\delta(1-\delta)(\Var(f)-W_1(f)) \le \NS_\delta[f] \le \frac{\Var(f)}{2}(1 - (1-2\delta)^{\Inf[f]/\Var(f)}) \le \delta\Inf[f]$ for all nonconstant Boolean $f$ and $\delta \in [0, 1/2]$.
+Third, we give a six-line inductive proof of Bonami's $(2,4)$ hypercontractivity $\|T_\rho f\|_4 \le \|f\|_2$ ($|\rho| \le 1/\sqrt{3}$), paired with the sharp hypercube Schwartz--Zippel support floor $\Prob(f \neq 0) \ge 2^{-d}$ (attained by $d$-conjunctions) and Paley--Zygmund--Bonami tail anticoncentration $\Prob(|f| > t\|f\|_2) \ge (1-t^2)^2 9^{-d}$.
+Fourth, for $3$-candidate impartial-culture voting rules $f : \{-1, +1\}^n \to \{-1, +1\}$, we prove the sharp two-sided Arrow--Kalai cycle sandwich $\frac{2}{9}(1 - W_1(f)) + \frac{7}{9}\E[f]^2 \le \Prob(\mathrm{Cycle}(f)) \le \frac{1}{3}(1 - W_1(f)) + \frac{2}{3}\E[f]^2$ (exact on $\mathrm{Maj}_3$ and $\mathrm{XOR}_2$) and combine our $(2,4)$ theorem with the exact degree-$1$ fourth-moment identity to yield unconditional explicit-constant Friedgut--Kalai--Naor and quantitative Arrow stability: $\varepsilon_{\mathrm{dict}}(f) \le \min(\frac{1}{2}, 163(1 - W_1(f))) \le \min(\frac{1}{2}, 732\,\Prob(\mathrm{Cycle}(f)))$.
+All four theorems are verified across $200$ deterministic test cases (including exact $6^n$ impartial-culture enumeration) to $10^{-14}$ precision.
+\end{abstract}
+
+\section{Introduction and Notation}
+
+Equip the discrete hypercube $\{-1, +1\}^n$ ($n \ge 1$) with the uniform probability measure. Every function $f : \{-1, +1\}^n \to \R$ admits a unique Walsh--Fourier expansion~\cite{ODonnell2014}
+\begin{equation}\label{eq:walsh}
+f(x) = \sum_{S \subseteq [n]} \hat{f}(S)\,\chi_S(x), \qquad \chi_S(x) := \prod_{i \in S} x_i, \qquad \hat{f}(S) := \E\bigl[f(x)\chi_S(x)\bigr],
+\end{equation}
+with level-$k$ spectral weight $W_k(f) := \sum_{|S|=k}\hat{f}(S)^2$ ($0 \le k \le n$), Parseval identity $\E[f^2] = \sum_{k=0}^n W_k(f)$, mean $\E[f] = \hat{f}(\emptyset)$, variance $\Var(f) = \sum_{k=1}^n W_k(f)$, and Fourier degree $\deg(f) := \max\{|S| : \hat{f}(S) \neq 0\}$ (for $f \not\equiv 0$). Let $x^{\oplus i}$ denote $x$ with its $i$-th bit negated. The $i$-th coordinate influence, total influence, and hypercube Laplacian are defined by
+\begin{equation}\label{eq:inf-def}
+\Inf_i[f] := \E\!\left[\left(\frac{f(x) - f(x^{\oplus i})}{2}\right)^2\right], \qquad \Inf[f] := \sum_{i=1}^n \Inf_i[f], \qquad L f := \sum_{S \subseteq [n]} |S|\,\hat{f}(S)\chi_S.
+\end{equation}
+For Boolean $f : \{-1, +1\}^n \to \{-1, +1\}$, $\Inf_i[f] = \Prob(f(x) \neq f(x^{\oplus i}))$ and $\E[f^2] = 1$.
+
+\paragraph{Relation to prior work.}
+Discrete Fourier analysis of Boolean functions~\cite{ODonnell2014}, Bonami's $(2,4)$ hypercontractivity~\cite{Bonami1970}, Kalai's Fourier proof of Arrow's theorem~\cite{Kalai2002}, and the Friedgut--Kalai--Naor (FKN) degree-$1$ structure theorem~\cite{FKN2002} are pillars of theoretical computer science and discrete harmonic analysis. Here we provide a completely self-contained, elementary unification establishing four sharp non-asymptotic quantitative refinements: (i) Bhatia--Davis degree-spread influence bounds and strict $\Inf[f] < \sqrt{n}$ ($n \ge 2$) for monotone Boolean functions (Theorem~\ref{thm:influence}); (ii) a strictly sharpened four-level noise-sensitivity chain bracketed between degree-$2$ and spectral-Jensen envelopes (Theorem~\ref{thm:noise}); (iii) self-contained Bonami $(2,4)$ hypercontractivity paired with the exact $2^{-d}$ hypercube Schwartz--Zippel floor and Paley--Zygmund anticoncentration (Theorem~\ref{thm:bonami}); and (iv) a sharp $[2/9, 1/3]$ Arrow--Kalai cycle sandwich together with an explicit-constant, self-contained FKN and quantitative Arrow stability theorem proved directly from our $(2,4)$ theorem (Theorem~\ref{thm:arrow}).
+
+\section{Spectral-Influence Towers and Monotone Boolean Ceilings}
+
+\begin{theorem}[Spectral-Influence Tower, Bhatia--Davis Spread, and Strict $\sqrt{n}$ Ceiling]\label{thm:influence}
+Let $f : \{-1, +1\}^n \to \R$ ($n \ge 1$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Exact Spectral Identity, Discrete Poincar\'e, and Bilaplacian Floor.)}
+\begin{equation}\label{eq:inf-poincare}
+\Inf[f] = \sum_{k=1}^n k\,W_k(f) \ge \Var(f), \qquad \E\bigl[(Lf)^2\bigr]\Var(f) \ge \Inf[f]^2,
+\end{equation}
+with Poincar\'e equality iff $\deg(f) \le 1$, and Cauchy--Schwarz equality iff $f$ is constant or $f - \E[f]$ is homogeneous of a single Fourier degree $k \ge 1$.
+\item \textup{(Variance-Sharpened Degree-Spread Sandwiches.)} Suppose $f$ is nonconstant, and let $d_{\min} := \min\{k \ge 1 : W_k(f) > 0\}$, $d := \deg(f)$, $\bar{k} := \Inf[f]/\Var(f)$, and $\sigma_K^2 := \E[(Lf)^2]/\Var(f) - \bar{k}^2 \ge 0$. Then $d_{\min} \le \bar{k} \le d$, $d - d_{\min} \ge 2\sigma_K$, and whenever $f - \E[f]$ is non-homogeneous ($d_{\min} < \bar{k} < d$),
+\begin{equation}\label{eq:bd-degree}
+d_{\min} + \frac{\sigma_K^2}{d - \bar{k}} \le \bar{k} \le d - \frac{\sigma_K^2}{\bar{k} - d_{\min}}.
+\end{equation}
+\item \textup{(Monotone Boolean Influence Identity and Strict $\sqrt{n}$ Ceiling.)} If $f : \{-1, +1\}^n \to \{-1, +1\}$ is monotone ($x \le y$ coordinatewise $\implies f(x) \le f(y)$), then $\Inf_i[f] = \hat{f}(\{i\}) \ge 0$ for every $i \in [n]$, and
+\begin{equation}\label{eq:monotone-sqrt}
+\Inf[f] = \sum_{i=1}^n \hat{f}(\{i\}) \le \sqrt{n\,W_1(f)} \le \sqrt{n\,\Var(f)} \le \sqrt{n},
+\end{equation}
+with $\Inf[f] = \sqrt{n\,W_1(f)}$ iff all coordinates have equal influence, and $\Inf[f] = \sqrt{n}$ iff $n = 1$ and $f(x) = x_1$; for every $n \ge 2$, the strict inequality $\Inf[f] < \sqrt{n}$ holds universally.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $\frac{1}{2}(f(x) - f(x^{\oplus i})) = \sum_{S \ni i} \hat{f}(S)\chi_S(x)$, Parseval gives $\Inf_i[f] = \sum_{S \ni i} \hat{f}(S)^2$. Summing over $i \in [n]$ counts each $S$ exactly $|S|$ times, proving $\Inf[f] = \sum_{k=1}^n k W_k(f) \ge \sum_{k=1}^n W_k(f) = \Var(f)$ (equality iff $W_k(f) = 0$ for all $k \ge 2$, i.e., $\deg(f) \le 1$). Since $\E[(Lf)^2] = \sum_{k=1}^n k^2 W_k(f)$, Cauchy--Schwarz yields $(\sum_{k=1}^n k W_k)^2 \le (\sum_{k=1}^n k^2 W_k)(\sum_{k=1}^n W_k)$ with equality iff $W_k(f)$ is supported on at most one index $k \ge 1$.
+
+\emph{Part (b).} Define a spectral degree random variable $K \in [d_{\min}, d]$ by $\Prob(K = k) := W_k(f)/\Var(f)$, so $\E[K] = \bar{k}$ and $\Var(K) = \sigma_K^2$. Because $(d - K)(K - d_{\min}) \ge 0$, taking expectations yields $\sigma_K^2 \le (d - \bar{k})(\bar{k} - d_{\min})$ (Bhatia--Davis~\cite{BhatiaDavis2000}); Popoviciu's bound $\sigma_K^2 \le \frac{1}{4}(d - d_{\min})^2$ gives $d - d_{\min} \ge 2\sigma_K$, and dividing by $d - \bar{k} > 0$ or $\bar{k} - d_{\min} > 0$ when $d_{\min} < \bar{k} < d$ proves~\eqref{eq:bd-degree}.
+
+\emph{Part (c).} Let $x^{(i \to \pm 1)}$ denote $x$ with $x_i$ set to $\pm 1$. By monotonicity and Boolean range $\{-1, +1\}$, the discrete derivative $D_i f(x) := \frac{1}{2}(f(x^{(i\to +1)}) - f(x^{(i\to -1)}))$ takes values in $\{0, 1\}$, so $D_i f(x)^2 = D_i f(x)$ identically. Taking expectations gives $\Inf_i[f] = \E[D_i f] = \E[x_i f(x)] = \hat{f}(\{i\}) \ge 0$. Applying Cauchy--Schwarz to $\sum_{i=1}^n 1 \cdot \hat{f}(\{i\})$ yields $\Inf[f] \le \sqrt{n\sum_{i=1}^n \hat{f}(\{i\})^2} = \sqrt{n W_1(f)} \le \sqrt{n\Var(f)} \le \sqrt{n}$ (as $\Var(f) \le \E[f^2] = 1$), with first equality iff all $\hat{f}(\{i\})$ coincide. If $\Inf[f] = \sqrt{n}$, equality throughout forces $W_1(f) = \E[f^2] = 1$ and $\hat{f}(\{i\}) = 1/\sqrt{n}$ for every $i$, so $f(x) = \frac{1}{\sqrt{n}}\sum_{i=1}^n x_i$; evaluating at $x = (1, \dots, 1)$ gives $f(1, \dots, 1) = \sqrt{n} \in \{-1, +1\}$, forcing $n = 1$ and $f(x) = x_1$.
+\end{proof}
+
+\section{Noise-Stability Semigroup and Four-Level Noise-Sensitivity Chain}
+
+For $\rho \in [-1, 1]$, the Bonami--Beckner noise operator is $T_\rho f(x) := \sum_{S \subseteq [n]} \rho^{|S|} \hat{f}(S)\chi_S(x)$, with noise stability $\Stab_\rho[f] := \E[f(x)\,T_\rho f(x)] = \sum_{k=0}^n \rho^k W_k(f)$. For Boolean $f : \{-1, +1\}^n \to \{-1, +1\}$ and bit-flip probability $\delta \in [0, 1/2]$, the noise sensitivity is $\NS_\delta[f] := \Prob(f(x) \neq f(y)) = \frac{1 - \Stab_{1 - 2\delta}[f]}{2}$ where $y$ flips each bit of $x$ independently with probability $\delta$ (so $\rho = 1 - 2\delta \in [0, 1]$)~\cite{ODonnell2014}.
+
+\begin{theorem}[Noise-Stability Convexity and Four-Level Noise-Sensitivity Chain]\label{thm:noise}
+Let $f : \{-1, +1\}^n \to \R$ ($n \ge 1$) be nonconstant, and adopt $0^a := 0$ for $a > 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Semigroup-Time Log-Convexity and Two-Sided Stability Sandwich.)} On $[0, 1]$, $\rho \mapsto \Stab_\rho[f]$ is nondecreasing and convex with $\left.\frac{d}{d\rho}\Stab_\rho[f]\right|_{\rho=1} = \Inf[f]$, while in semigroup time $t \ge 0$, $t \mapsto \ln \Stab_{e^{-t}}[f]$ is convex on $[0, \infty)$. Moreover, for every $\rho \in [0, 1]$,
+\begin{equation}\label{eq:stab-sandwich}
+\E[f]^2 + \Var(f)\,\rho^{\Inf[f]/\Var(f)} \le \Stab_\rho[f] \le \E[f]^2 + \rho\,W_1(f) + \rho^2\bigl(\Var(f) - W_1(f)\bigr) \le \E[f]^2 + \rho\,\Var(f),
+\end{equation}
+with left equality (for $\rho \in (0, 1)$) iff $f - \E[f]$ is homogeneous of a single Fourier degree, and middle equality (for $\rho \in (0, 1)$) iff $\deg(f) \le 2$.
+\item \textup{(Four-Level Boolean Noise-Sensitivity Chain.)} For every nonconstant Boolean $f : \{-1, +1\}^n \to \{-1, +1\}$ and every $\delta \in [0, 1/2]$,
+\begin{equation}\label{eq:ns-chain}
+\delta\,\Var(f) \le \delta\,W_1(f) + 2\delta(1 - \delta)\bigl(\Var(f) - W_1(f)\bigr) \le \NS_\delta[f] \le \frac{\Var(f)}{2}\!\left(1 - (1 - 2\delta)^{\Inf[f]/\Var(f)}\right) \le \delta\,\Inf[f].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Differentiating $\Stab_\rho[f] = \sum_{k=0}^n \rho^k W_k(f)$ gives $\Stab_\rho'[f] = \sum_{k=1}^n k\rho^{k-1}W_k(f) \ge 0$, $\Stab_\rho''[f] = \sum_{k=2}^n k(k-1)\rho^{k-2}W_k(f) \ge 0$ on $[0, 1]$, and $\Stab_1'[f] = \Inf[f]$. Setting $S(t) := \Stab_{e^{-t}}[f] = \sum_{k=0}^n e^{-kt}W_k(f) > 0$, Cauchy--Schwarz yields
+\[
+S''(t)S(t) - S'(t)^2 = \left(\sum_{k=0}^n k^2 e^{-kt}W_k(f)\right)\left(\sum_{k=0}^n e^{-kt}W_k(f)\right) - \left(\sum_{k=0}^n k e^{-kt}W_k(f)\right)^2 \ge 0,
+\]
+so $(\ln S(t))'' \ge 0$ on $[0, \infty)$. For~\eqref{eq:stab-sandwich}, the case $\rho = 0$ reduces to $\E[f]^2 = \E[f]^2$. For $\rho \in (0, 1]$, the function $k \mapsto \rho^k$ is strictly convex on $[1, \infty)$ when $\rho < 1$; applying Jensen's inequality to the spectral degree distribution $K$ ($\Prob(K = k) = W_k(f)/\Var(f)$, $\E[K] = \Inf[f]/\Var(f)$) yields $\sum_{k=1}^n \rho^k W_k(f)/\Var(f) \ge \rho^{\Inf[f]/\Var(f)}$, with equality for $\rho \in (0, 1)$ iff $K$ is a.s.\ constant. Conversely, for $k \ge 2$ and $\rho \in [0, 1]$, $\rho^k \le \rho^2 \le \rho$ gives $\sum_{k=2}^n \rho^k W_k(f) \le \rho^2(\Var(f) - W_1(f)) \le \rho(\Var(f) - W_1(f))$, with middle equality for $\rho \in (0, 1)$ iff $W_k(f) = 0$ for all $k \ge 3$.
+
+\emph{Part (b).} Since $f \in \{-1, +1\}$, $1 - \E[f]^2 = \Var(f)$. Substituting $\rho = 1 - 2\delta \in [0, 1]$ into $\NS_\delta[f] = \frac{1 - \Stab_\rho[f]}{2}$ and applying~\eqref{eq:stab-sandwich}:
+the left inequality in~\eqref{eq:stab-sandwich} yields $\NS_\delta[f] \le \frac{\Var(f)}{2}(1 - (1 - 2\delta)^{\bar{k}})$ where $\bar{k} = \Inf[f]/\Var(f) \ge 1$. By Bernoulli's inequality for real exponent $\bar{k} \ge 1$ and $2\delta \in [0, 1]$, $(1 - 2\delta)^{\bar{k}} \ge 1 - 2\delta\bar{k}$ (equivalently by convexity of $u \mapsto (1 - u)^{\bar{k}}$ at $u = 0$), so $\frac{\Var(f)}{2}(1 - (1 - 2\delta)^{\bar{k}}) \le \delta\bar{k}\Var(f) = \delta\Inf[f]$. The middle inequality in~\eqref{eq:stab-sandwich} gives
+\[
+\NS_\delta[f] \ge \frac{1 - \rho}{2}W_1(f) + \frac{1 - \rho^2}{2}\bigl(\Var(f) - W_1(f)\bigr) = \delta\,W_1(f) + 2\delta(1 - \delta)\bigl(\Var(f) - W_1(f)\bigr).
+\]
+Finally, since $\delta \in [0, 1/2]$ implies $2\delta(1 - \delta) \ge \delta$ and $\Var(f) \ge W_1(f)$, the right-hand side is at least $\delta W_1(f) + \delta(\Var(f) - W_1(f)) = \delta\Var(f)$, completing~\eqref{eq:ns-chain}.
+\end{proof}
+
+\section{Bonami $(2,4)$ Hypercontractivity and Anticoncentration Floors}
+
+\begin{theorem}[Bonami $(2,4)$ Hypercontractivity, Schwartz--Zippel Floor, and Anticoncentration]\label{thm:bonami}
+Let $f : \{-1, +1\}^n \to \R$ ($n \ge 1$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Bonami $(2,4)$ Hypercontractivity and Degree-$d$ Kurtosis Ceiling.)} For every $|\rho| \le 1/\sqrt{3}$,
+\begin{equation}\label{eq:bonami}
+\|T_\rho f\|_4 \le \|f\|_2, \qquad \text{and if } \deg(f) \le d:\quad \|f\|_4 \le 3^{d/2}\|f\|_2 \quad \bigl(\E[f^4] \le 9^d (\E[f^2])^2\bigr).
+\end{equation}
+\item \textup{(Sharp Hypercube Schwartz--Zippel Floor and Paley--Zygmund Anticoncentration.)} If $f \not\equiv 0$ has Fourier degree $d := \deg(f) \ge 0$, then
+\begin{equation}\label{eq:sz-pz}
+\Prob\bigl(f(x) \neq 0\bigr) \ge 2^{-d}, \qquad \Prob\bigl(|f(x)| > t\|f\|_2\bigr) \ge \frac{(1 - t^2)^2}{9^d} \qquad \forall\, t \in [0, 1).
+\end{equation}
+Equality in $\Prob(f \neq 0) \ge 2^{-d}$ is attained for every $0 \le d \le n$ by the $d$-conjunction $\prod_{i=1}^d \frac{1 + x_i}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} We prove $\|T_\rho f\|_4 \le \|f\|_2$ for $|\rho| \le 1/\sqrt{3}$ by induction on $n \ge 0$~\cite{Bonami1970,ODonnell2014}. For $n = 0$, $f$ is constant and $\|T_\rho f\|_4 = |f| = \|f\|_2$. For $n \ge 1$, decompose $f(x', x_n) = g(x') + x_n h(x')$ where $x' \in \{-1, +1\}^{n-1}$, so $\|f\|_2^2 = \|g\|_2^2 + \|h\|_2^2$ and $T_\rho f(x', x_n) = T_\rho g(x') + \rho x_n T_\rho h(x')$. Averaging over $x_n \in \{-1, +1\}$ cancels odd powers of $x_n$, yielding
+\[
+\|T_\rho f\|_4^4 = \E_{x'}\bigl[(T_\rho g)^4 + 6\rho^2 (T_\rho g)^2(T_\rho h)^2 + \rho^4 (T_\rho h)^4\bigr].
+\]
+By Cauchy--Schwarz, $\E[(T_\rho g)^2(T_\rho h)^2] \le \|T_\rho g\|_4^2 \|T_\rho h\|_4^2$. Since $\rho^2 \le 1/3$ implies $6\rho^2 \le 2$ and $\rho^4 \le 1/9 < 1$, the inductive hypothesis $\|T_\rho g\|_4 \le \|g\|_2$ and $\|T_\rho h\|_4 \le \|h\|_2$ gives
+\[
+\|T_\rho f\|_4^4 \le \|g\|_2^4 + 2\|g\|_2^2\|h\|_2^2 + \|h\|_2^4 = \bigl(\|g\|_2^2 + \|h\|_2^2\bigr)^2 = \|f\|_2^4.
+\]
+If $\deg(f) \le d$, set $u := \sum_{|S|\le d} 3^{|S|/2}\hat{f}(S)\chi_S$, so $f = T_{1/\sqrt{3}} u$. Applying $\|T_{1/\sqrt{3}} u\|_4 \le \|u\|_2$ gives $\|f\|_4 \le (\sum_{|S|\le d} 3^{|S|}\hat{f}(S)^2)^{1/2} \le 3^{d/2}\|f\|_2$.
+
+\emph{Part (b).} We prove $\Prob(f \neq 0) \ge 2^{-d}$ by induction on $d \ge 0$. For $d = 0$, $f$ is a nonzero constant and $\Prob(f \neq 0) = 1 = 2^0$. For $d \ge 1$, pick a coordinate $i \in [n]$ occurring in some monomial $\chi_S$ with $|S| = d$ and $\hat{f}(S) \neq 0$, and decompose $f(x) = g(x_{-i}) + x_i h(x_{-i})$. Then $h \not\equiv 0$ and $\deg(h) \le d - 1$. For every $x_{-i}$ with $h(x_{-i}) \neq 0$, the values $g(x_{-i}) + h(x_{-i})$ and $g(x_{-i}) - h(x_{-i})$ differ by $2h(x_{-i}) \neq 0$, so at least one choice of $x_i \in \{-1, +1\}$ yields $f(x) \neq 0$. Thus $\Prob(f \neq 0) \ge \frac{1}{2}\Prob(h \neq 0) \ge \frac{1}{2}\cdot 2^{-(d-1)} = 2^{-d}$. For the $d$-conjunction $\prod_{i=1}^d \frac{1+x_i}{2}$, its support is $\{x : x_1 = \dots = x_d = 1\}$ of measure $2^{-d}$ and its degree is $d$.
+
+For the tail inequality, set $Z := f^2 \ge 0$ and fix $t \in [0, 1)$. Splitting the expectation at $\{Z > t^2 \E[Z]\}$ and applying Cauchy--Schwarz gives
+\[
+\E[Z] \le t^2 \E[Z] + \E\bigl[Z\,\mathbf{1}_{\{Z > t^2\E[Z]\}}\bigr] \le t^2 \E[Z] + \sqrt{\E[Z^2]\,\Prob(Z > t^2\E[Z])}.
+\]
+Rearranging and squaring yields $\Prob(|f| > t\|f\|_2) \ge (1 - t^2)^2 (\E[f^2])^2 / \E[f^4] \ge (1 - t^2)^2 / 9^d$ via~\eqref{eq:bonami}.
+\end{proof}
+
+\section{Quantitative Arrow's Theorem and Self-Contained FKN Stability}
+
+Consider $n \ge 1$ voters choosing pairwise among three candidates $\{A, B, C\}$ under the impartial culture model: each voter $i$ independently selects one of the $6$ strict rankings uniformly at random. Encode voter $i$'s pairwise preferences by $(x_i, y_i, z_i) \in \{-1, +1\}^3$, where $x_i = +1 \iff A \succ_i B$, $y_i = +1 \iff B \succ_i C$, and $z_i = +1 \iff C \succ_i A$. A Boolean voting rule $f : \{-1, +1\}^n \to \{-1, +1\}$ applied identically to all three pairs produces a non-transitive Condorcet cycle precisely on the event $\mathrm{Cycle}(f) := \{f(x) = f(y) = f(z)\}$. Define the non-linear spectral energy $\eta(f) := 1 - W_1(f)$ and the dictator distance
+\begin{equation}\label{eq:eps-dict}
+\varepsilon_{\mathrm{dict}}(f) := \min_{i \in [n],\; s \in \{-1, +1\}} \Prob\bigl(f(x) \neq s x_i\bigr) = \frac{1 - \max_{1 \le i \le n} |\hat{f}(\{i\})|}{2}.
+\end{equation}
+
+\begin{theorem}[Sharp Arrow--Kalai Cycle Sandwich and Self-Contained FKN--Arrow Stability]\label{thm:arrow}
+Let $f : \{-1, +1\}^n \to \{-1, +1\}$ ($n \ge 1$) be any Boolean voting rule, with $\eta(f) = 1 - W_1(f)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Exact Kalai Cycle Identity and Sharp $[2/9, 1/3]$ Sandwich.)}
+\begin{equation}\label{eq:arrow-sandwich}
+\Prob\bigl(\mathrm{Cycle}(f)\bigr) = \frac{1 + 3\,\Stab_{-1/3}[f]}{4}, \qquad \frac{2}{9}\bigl(1 - W_1(f)\bigr) + \frac{7}{9}\,\E[f]^2 \le \Prob\bigl(\mathrm{Cycle}(f)\bigr) \le \frac{1}{3}\bigl(1 - W_1(f)\bigr) + \frac{2}{3}\,\E[f]^2.
+\end{equation}
+Left equality holds iff $f$ is supported on Fourier degrees $\{0, 1, 3\}$ (attained by $\mathrm{Maj}_3$ with $\Prob(\mathrm{Cycle}) = 1/18$); right equality holds iff $f$ is supported on $\{0, 1, 2\}$ (attained by $\mathrm{XOR}_2$ with $\Prob(\mathrm{Cycle}) = 1/3$). In particular, $\Prob(\mathrm{Cycle}(f)) = 0$ iff $f(x) = \pm x_i$ is a dictator or anti-dictator.
+\item \textup{(Degree-$1$ Fourth-Moment Identity and Self-Contained Quantitative FKN / Arrow Stability.)} Letting $g(x) := \sum_{i=1}^n \hat{f}(\{i\})x_i$, we have the exact identity
+\begin{equation}\label{eq:deg1-fourth}
+\E\bigl[(g^2 - 1)^2\bigr] = \eta(f)^2 + 2\left(W_1(f)^2 - \sum_{i=1}^n \hat{f}(\{i\})^4\right),
+\end{equation}
+and every Boolean function $f : \{-1, +1\}^n \to \{-1, +1\}$ satisfies the unconditional explicit-constant stability bounds
+\begin{equation}\label{eq:fkn-arrow}
+\varepsilon_{\mathrm{dict}}(f) \le \min\!\left(\frac{1}{2},\; 163\,\eta(f)\right) \le \min\!\left(\frac{1}{2},\; 732\,\Prob\bigl(\mathrm{Cycle}(f)\bigr)\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Among the $6$ strict rankings of $\{A, B, C\}$, each coordinate $x_i, y_i, z_i$ is uniform in $\{-1, +1\}$, while $x_i y_i = +1$ on exactly $2$ rankings ($A \succ B \succ C$ and $C \succ B \succ A$) and $-1$ on the other $4$, so $\E[x_i y_i] = \E[y_i z_i] = \E[z_i x_i] = -1/3$. For any $a, b, c \in \{-1, +1\}$, $\mathbf{1}_{\{a = b = c\}} = \frac{1 + ab + bc + ca}{4}$. Taking expectations and using independence across voters gives Kalai's identity~\cite{Kalai2002}:
+\[
+\Prob\bigl(\mathrm{Cycle}(f)\bigr) = \frac{1 + 3\,\Stab_{-1/3}[f]}{4} = \sum_{k=0}^n c_k\,W_k(f), \qquad c_k := \frac{1 + 3(-1/3)^k}{4},
+\]
+since $\sum_{k=0}^n W_k(f) = \E[f^2] = 1$. Inspecting $c_k$: $c_0 = 1$, $c_1 = 0$, $c_2 = 1/3$, $c_3 = 2/9$, and for all $k \ge 4$, $2/9 < 1/4 - 3^{1-k}/4 \le c_k \le 1/4 + 3^{1-k}/4 < 1/3$. Writing $\sum_{k=2}^n W_k(f) = 1 - W_0(f) - W_1(f)$ and bounding $c_k \in [2/9, 1/3]$ for $k \ge 2$ yields
+\[
+W_0(f) + \frac{2}{9}\bigl(1 - W_0(f) - W_1(f)\bigr) \le \Prob\bigl(\mathrm{Cycle}(f)\bigr) \le W_0(f) + \frac{1}{3}\bigl(1 - W_0(f) - W_1(f)\bigr),
+\]
+which simplifies directly to~\eqref{eq:arrow-sandwich}, with left equality iff $W_k(f) = 0$ for $k \notin \{0, 1, 3\}$ and right equality iff $W_k(f) = 0$ for $k \notin \{0, 1, 2\}$. If $\Prob(\mathrm{Cycle}(f)) = 0$, then~\eqref{eq:arrow-sandwich} forces $W_1(f) = 1$, so $f(x) = \sum_{i=1}^n \hat{f}(\{i\})x_i \in \{-1, +1\}$ everywhere; choosing $x_i = \operatorname{sgn}(\hat{f}(\{i\}))$ yields $\sum_i |\hat{f}(\{i\})| = 1 = \sum_i \hat{f}(\{i\})^2$, hence $\sum_i |\hat{f}(\{i\})|(1 - |\hat{f}(\{i\})|) = 0$, forcing a unique $i^*$ with $|\hat{f}(\{i^*\})| = 1$ and $f(x) = \pm x_{i^*}$.
+
+\emph{Part (b).} Write $a_i := \hat{f}(\{i\})$, so $g(x) = \sum_{i=1}^n a_i x_i$, $\E[g^2] = \sum_i a_i^2 = W_1(f)$, and expanding $g^4$ on $\{-1, +1\}^n$ (where odd monomials vanish and $x_i^2 = 1$) gives $\E[g^4] = \sum_i a_i^4 + 3\sum_{i \neq j} a_i^2 a_j^2 = 3 W_1(f)^2 - 2\sum_i a_i^4$. Therefore
+\[
+\E\bigl[(g^2 - 1)^2\bigr] = \E[g^4] - 2\E[g^2] + 1 = (1 - W_1(f))^2 + 2\left(W_1(f)^2 - \sum_{i=1}^n a_i^4\right),
+\]
+proving~\eqref{eq:deg1-fourth}. Set $p(x) := g(x)^2 - 1$ ($\deg(p) \le 2$). Because $f(x)^2 \equiv 1$, $|p| = |g - f|\,|g + f|$, and Cauchy--Schwarz gives
+\[
+\|p\|_1 \le \|g - f\|_2\|g + f\|_2 = \sqrt{\eta(f)}\sqrt{1 + 3 W_1(f)} \le 2\sqrt{\eta(f)}.
+\]
+Applying H\"older's inequality with exponents $(3/2, 3)$ to $|p|^2 = |p|^{2/3}|p|^{4/3}$ and Theorem~\ref{thm:bonami}(a) ($\|p\|_4 \le 3\|p\|_2$ since $\deg(p) \le 2$) gives
+\[
+\|p\|_2^2 \le \|p\|_1^{2/3}\|p\|_4^{4/3} \le 3^{4/3}\|p\|_1^{2/3}\|p\|_2^{4/3} \implies \|p\|_2 \le 9\|p\|_1 \le 18\sqrt{\eta(f)},
+\]
+hence $\E[(g^2 - 1)^2] = \|p\|_2^2 \le 324\,\eta(f)$. Comparing with~\eqref{eq:deg1-fourth} and using $\sum_i a_i^4 \le (\max_i a_i^2)W_1(f)$ yields
+\[
+2 W_1(f)\bigl(W_1(f) - \max_i a_i^2\bigr) \le 324\,\eta(f).
+\]
+Whenever $\eta(f) \le 1/2$, we have $W_1(f) = 1 - \eta(f) \ge 1/2$, so $W_1(f) - \max_i a_i^2 \le 324\,\eta(f)$ and $1 - \max_i a_i^2 = \eta(f) + (W_1(f) - \max_i a_i^2) \le 325\,\eta(f)$. Because $|a_i| \le 1$ implies $1 - |a_i| \le 1 - a_i^2$, we obtain $\varepsilon_{\mathrm{dict}}(f) \le \frac{325}{2}\eta(f) < 163\,\eta(f)$. When $\eta(f) > 1/2$, $\varepsilon_{\mathrm{dict}}(f) \le 1/2 < 163\,\eta(f)$ holds trivially. Finally,~\eqref{eq:arrow-sandwich} gives $\eta(f) \le \frac{9}{2}\Prob(\mathrm{Cycle}(f))$, so $162.5\,\eta(f) \le 731.25\,\Prob(\mathrm{Cycle}(f)) < 732\,\Prob(\mathrm{Cycle}(f))$, proving~\eqref{eq:fkn-arrow} unconditionally.
+\end{proof}
+
+\section{Computational Verification and Numerical Illustrations}
+
+All four theorems were verified in deterministic IEEE-754 \texttt{float64} arithmetic (seeds \texttt{20261129}--\texttt{20261201}) using the MIT-licensed companion repository \texttt{lluiseriksson/\allowbreak boolean-fourier-\allowbreak arrow-geometry}. Our suite executes $200$ structured and randomized hypercube tests via the exact Fast Walsh--Hadamard Transform across dimensions $n \in \{1..11\}$: (i) $50$ monotone LTFs, Majority/Dictator/Tribes witnesses, and random real functions checking Theorem~\ref{thm:influence}; (ii) $50$ Boolean functions across $\delta \in [0.05, 0.45]$ verifying the four-level chain~\eqref{eq:ns-chain}; (iii) $50$ random low-degree polynomials and $d$-conjunctions verifying Theorem~\ref{thm:bonami}; and (iv) $50$ Boolean voting rules on $n \in \{3, 4, 5\}$ verified directly against exact $6^n$-profile impartial-culture enumeration (up to $7{,}776$ profiles per rule). Table~\ref{tab:benchmarks} and Figures~\ref{fig:noise-inf}--\ref{fig:arrow-bonami} confirm zero violations across all $200$ checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Deterministic verification across $200$ hypercube instances (\texttt{pytest -q}: $4/4$ passed in $0.66\,\mathrm{s}$). All exact spectral, fourth-moment, and $6^n$ enumeration identities hold to machine precision.}
+\label{tab:benchmarks}
+\scriptsize
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Theorem & Checks & Max Identity Error & Sharpest Attainment / Gain Summary \\
+\midrule
+Thm.~\ref{thm:influence} (Influence \& Monotone) & $50$ & $8.88{\times}10^{-16}$ ($\Var$, $\Inf$) & Exact $\Inf_i = \hat{f}(\{i\})$ on all monotone LTFs; strict $\Inf < \sqrt{n}$ ($n \ge 2$) \\
+Thm.~\ref{thm:noise} (4-Level Noise Chain) & $50$ & --- & Jensen ceiling cuts $\delta\Inf[f]$ down to $0.612\times$ at $\delta = 0.2$ \\
+Thm.~\ref{thm:bonami} (Bonami \& SZ Floor) & $50$ & $0.0$ ($d$-conj. SZ exactness) & $\max(\|T_{1/\sqrt{3}} f\|_4/\|f\|_2) = 0.9609 \le 1$; exact $2^{-d}$ on $d$-conjunctions \\
+Thm.~\ref{thm:arrow} (Arrow \& FKN) & $50$ & $5.55{\times}10^{-17}$ ($6^n$ enum.), $0.0$ (Eq.~\eqref{eq:deg1-fourth}) & Exact $1/18$ ($\mathrm{Maj}_3$, left) and $1/3$ ($\mathrm{XOR}_2$, right); $0$ FKN/Arrow violations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_noise_influence_bounds.pdf}
+\caption{\textbf{(a)} Exact noise sensitivity $\NS_\delta[\mathrm{Maj}_5]$ strictly bracketed by the four-level chain~\eqref{eq:ns-chain}, illustrating how the spectral-Jensen ceiling and degree-$2$ floor substantially tighten the classical bounds $\delta\Var(f)$ and $\delta\Inf[f]$. \textbf{(b)} Exact total influence $\Inf[\mathrm{Maj}_n]$ ($n \in \{1, 3, 5, 7, 9, 11\}$) lying strictly below the universal monotone ceiling $\sqrt{n}$ for all $n \ge 2$.}
+\label{fig:noise-inf}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_arrow_bonami_geometry.pdf}
+\caption{\textbf{(a)} Exact Arrow--Kalai $[2/9, 1/3]$ spectral sandwich~\eqref{eq:arrow-sandwich} across $120$ balanced $4$-voter rules plus exact boundary witnesses $\mathrm{Dict}$, $\mathrm{Maj}_3$ ($1/18$), $\mathrm{Maj}_5$, and $\mathrm{XOR}_2$ ($1/3$). \textbf{(b)} Bonami hypercontractive ratio $\|T_\rho f\|_4/\|f\|_2$ dropping below $1$ for every test function at $\rho \le 1/\sqrt{3}$.}
+\label{fig:arrow-bonami}
+\end{figure}
+
+\FloatBarrier
+\section{Scope and Limitations}
+
+Three structural boundaries merit explicit note:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Uniform hypercube product measure.} All four theorems rely on uniform i.i.d.\ coordinates on $\{-1, +1\}^n$ (impartial culture in Theorem~\ref{thm:arrow}); extending Bonami $(2,4)$ hypercontractivity to $p$-biased product measures $\mu_p^n$ replaces the threshold $1/\sqrt{3}$ by a $p$-dependent factor shrinking as $p(1 - p) \to 0$~\cite{ODonnell2014}.
+\item \emph{Non-optimal explicit constants in FKN--Arrow.} Theorem~\ref{thm:arrow}(b) prioritizes a six-line, completely self-contained proof directly from Bonami $(2,4)$ hypercontractivity, yielding explicit constants $(163, 732)$ that are larger than the asymptotically sharper constants achievable via specialized Gaussian invariance or sharp $L_4$-moment analyses~\cite{FKN2002,ODonnell2014}.
+\item \emph{Identical pairwise rule across candidates.} Theorem~\ref{thm:arrow} analyzes symmetric (neutral) $3$-candidate social welfare functions applying the same Boolean rule $f$ to $(A,B)$, $(B,C)$, and $(C,A)$; asymmetric triples $(f, g, h)$ require replacing $\Stab_{-1/3}[f]$ by the three cross-stabilities $\langle f, T_{-1/3} g \rangle + \langle g, T_{-1/3} h \rangle + \langle h, T_{-1/3} f \rangle$~\cite{Kalai2002}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BhatiaDavis2000}
+R.~Bhatia and C.~Davis, \emph{A better bound on the variance}, Amer.\ Math.\ Monthly \textbf{107} (2000), no.~4, 353--357.
+
+\bibitem{Bonami1970}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem{FKN2002}
+E.~Friedgut, G.~Kalai, and A.~Naor, \emph{Boolean functions whose Fourier transform is concentrated on the first two levels}, Adv.\ Appl.\ Math.\ \textbf{29} (2002), no.~3, 427--437.
+
+\bibitem{Kalai2002}
+G.~Kalai, \emph{A Fourier-theoretic perspective on the Condorcet paradox and Arrow's theorem}, Adv.\ Appl.\ Math.\ \textbf{29} (2002), no.~3, 412--426.
+
+\bibitem{ODonnell2014}
+R.~O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University Press, New York, 2014.
+\end{thebibliography}
+
+\end{document}

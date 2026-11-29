@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite it as below."
+title: "Exact Hypercube Spectral-Influence Towers, Four-Level Noise-Sensitivity Sandwiches, Bonami-Schwartz-Zippel Anticoncentration, and Self-Contained Quantitative Arrow-FKN Stability"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+date-released: "2026-11-29"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/boolean-fourier-arrow-geometry"
+url: "https://airr.science/papers/ARR-2026-201YV0VN378NC972/"

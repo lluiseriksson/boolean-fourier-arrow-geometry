@@ -1,0 +1,12 @@
+{
+  "t2_checks": 50,
+  "t2_max_err": 8.881784197001252e-16,
+  "t3_checks": 50,
+  "t3_min_jensen_gain_ratio": 0.6123898965679839,
+  "t4_checks": 50,
+  "t4_max_bonami_ratio": 0.9608944436859652,
+  "t5_checks": 50,
+  "t5_max_cycle_err": 5.551115123125783e-17,
+  "t5_max_l2_err": 0.0,
+  "total_checks": 200
+}
